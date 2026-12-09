@@ -102,12 +102,12 @@
     transition:transform .25s cubic-bezier(.3,1.6,.5,1);
     -webkit-tap-highlight-color:transparent;
   }
-  .win.v0{ --pr:24px; --sh1:#d4574d; --sh2:#b32b24; --curt:#e9e2d2; --curt2:#c9c0aa; }
-  .win.v1{ --pr:7px; --fr:repeating-linear-gradient(45deg,#c4302b 0 7px,#fbf8f0 7px 14px); --sh1:#f7ead2; --sh2:#e9d3ac; --curt:#c4302b; --curt2:#e8736b; }
-  .win.v2{ --pr:46px; --sh1:#4e9a78; --sh2:#2f6b55; --curt:#f6e2a4; --curt2:#e8b04f; }
-  .win.v3{ --pr:20px; --sh1:#9bb4e0; --sh2:#6f8cc2; --curt:#ffffff; --curt2:#cfdcf3; }
-  .win.v4{ --pr:26px; --sh1:#f5b3ad; --sh2:#e48a85; --curt:#fbf8f0; --curt2:#f3b9b4; }
-  .win.v5{ --pr:12px; --sh1:#3f8567; --sh2:#245442; --curt:#d9534a; --curt2:#fbf8f0; }
+  .win.v0{ --pr:24px; --sh1:#d4574d; --sh2:#b32b24; --curt:#efe7d6; --curt2:#cfc5ac; --w1:#ffe7ae; --w2:#f4b04f; --lt:0; }
+  .win.v1{ --pr:7px; --fr:repeating-linear-gradient(45deg,#c4302b 0 7px,#fbf8f0 7px 14px); --sh1:#f7ead2; --sh2:#e9d3ac; --curt:#c4302b; --curt2:#e8736b; --w1:#ffeccf; --w2:#f0b08a; --lt:2; }
+  .win.v2{ --pr:46px; --sh1:#4e9a78; --sh2:#2f6b55; --curt:#f6e2a4; --curt2:#e8b04f; --w1:#fbefb0; --w2:#e2b044; --lt:1; }
+  .win.v3{ --pr:20px; --sh1:#9bb4e0; --sh2:#6f8cc2; --curt:#ffffff; --curt2:#cfdcf3; --w1:#ffead3; --w2:#dba3c2; --lt:3; }
+  .win.v4{ --pr:26px; --sh1:#f5b3ad; --sh2:#e48a85; --curt:#fbf8f0; --curt2:#f3b9b4; --w1:#ffe3df; --w2:#f0a49b; --lt:4; }
+  .win.v5{ --pr:12px; --sh1:#3f8567; --sh2:#245442; --curt:#d9534a; --curt2:#fbf8f0; --w1:#eaf5cf; --w2:#9ac48a; --lt:5; }
   .win:hover,.win:focus-visible{ transform:translateY(-3px) rotate(-.6deg); }
   .win:focus-visible .w-frame{ outline:3px solid var(--gold); outline-offset:4px; }
   .win:active{ transform:scale(.97); }
@@ -116,27 +116,66 @@
     border-radius:calc(var(--pr) + 7px) calc(var(--pr) + 7px) 8px 8px; box-shadow:inset 0 0 0 1.5px rgba(120,70,30,.25);
   }
   .w-pane{
-    position:absolute; inset:7px; overflow:hidden; border-radius:var(--pr) var(--pr) 4px 4px;
-    background:radial-gradient(ellipse at 50% 60%, #fff6d4 0, #ffd980 50%, #f1a640 100%);
-    box-shadow:inset 0 0 14px rgba(150,70,10,.5);
+    position:absolute; inset:7px; overflow:hidden; z-index:1; isolation:isolate; border-radius:var(--pr) var(--pr) 4px 4px;
+    background:
+      radial-gradient(ellipse at 50% 62%, rgba(255,252,226,.85) 0, rgba(255,240,170,.35) 45%, transparent 75%),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.16) 0 5px, transparent 5px 10px),
+      radial-gradient(circle at 25% 30%, rgba(255,255,255,.22) 1.4px, transparent 2px) 0 0/16px 16px,
+      linear-gradient(180deg,var(--w1),var(--w2));
+    box-shadow:inset 0 0 0 2px #fff7e4, inset 0 0 0 3.5px rgba(150,95,40,.28), inset 0 0 18px rgba(130,55,0,.55);
   }
-  .w-pane::before{ content:""; position:absolute; inset:0; z-index:3; pointer-events:none;
+  /* üvegfény + dér a sarkokban */
+  .w-pane::before{ content:""; position:absolute; inset:0; z-index:5; pointer-events:none;
     background:
-      radial-gradient(circle at 0 0, rgba(255,255,255,.95) 0 17%, transparent 40%),
-      radial-gradient(circle at 100% 0, rgba(255,255,255,.88) 0 12%, transparent 34%); }
-  .w-cross{ position:absolute; inset:0; opacity:.9;
-    background:linear-gradient(#fbf8f0,#fbf8f0) 50% 0/3px 100% no-repeat, linear-gradient(#fbf8f0,#fbf8f0) 0 58%/100% 3px no-repeat; }
-  .curt{ position:absolute; top:0; z-index:1; width:27%; height:74%; background:linear-gradient(90deg,var(--curt),var(--curt2)); box-shadow:inset 0 -6px 8px rgba(80,30,0,.12); }
+      radial-gradient(circle at 0 0, rgba(255,255,255,.95) 0 14%, transparent 36%),
+      radial-gradient(circle at 100% 0, rgba(255,255,255,.88) 0 10%, transparent 30%); }
+  .w-pane::after{ content:""; position:absolute; inset:0; z-index:5; pointer-events:none;
+    background:linear-gradient(115deg, transparent 26%, rgba(255,255,255,.26) 33%, rgba(255,255,255,.07) 41%, transparent 47%); }
+  .w-cross{ position:absolute; inset:0; z-index:4; pointer-events:none;
+    background:linear-gradient(#fbf8f0,#fbf8f0) 0 21%/100% 3px no-repeat; filter:drop-shadow(0 1px 1px rgba(90,40,0,.35)); }
+  .w-halo{ position:absolute; left:50%; top:54%; width:84%; aspect-ratio:1; transform:translate(-50%,-50%); border-radius:50%;
+    background:radial-gradient(circle, rgba(255,255,235,.95) 0, rgba(255,246,196,.55) 45%, transparent 70%); }
+  .w-shelf{ position:absolute; left:0; right:0; bottom:0; height:23%; z-index:1;
+    background:
+      linear-gradient(180deg,#e0a265 0 2.5px,#b9753a 2.5px 9px,transparent 9px),
+      repeating-linear-gradient(90deg, rgba(60,25,0,.18) 0 1.5px, transparent 1.5px 22px),
+      linear-gradient(180deg,#a8662f,#7d4a21);
+    box-shadow:0 -3px 6px rgba(110,50,0,.28); }
+  .curt{ position:absolute; top:0; z-index:1; width:27%; height:76%;
+    background:
+      repeating-linear-gradient(90deg, rgba(0,0,0,.08) 0 2px, transparent 2px 8px),
+      linear-gradient(90deg,var(--curt),var(--curt2));
+    box-shadow:inset 0 -6px 8px rgba(80,30,0,.14); }
   .curt.l{ left:0; clip-path:polygon(0 0,100% 0,100% 16%,66% 52%,100% 100%,0 100%); border-radius:0 0 10px 0; }
-  .curt.r{ right:0; clip-path:polygon(0 0,100% 0,100% 100%,0 100%,34% 52%,0 16%); background:linear-gradient(270deg,var(--curt),var(--curt2)); }
-  .w-pane svg.art{ position:absolute; left:50%; top:50%; width:62%; height:auto; aspect-ratio:1; transform:translate(-50%,-50%); filter:drop-shadow(0 2px 1.5px rgba(110,50,5,.4)); z-index:1; }
-  .w-pane .fl{ position:absolute; width:11px; height:11px; color:#fff; opacity:.85; z-index:2; }
-  .w-pane .fl.f1{ right:12%; top:13%; } .w-pane .fl.f2{ left:16%; top:34%; width:8px; height:8px; }
-  .w-snow{ position:absolute; left:-4%; right:-4%; bottom:-2px; height:19%; z-index:2;
+  .curt.r{ right:0; clip-path:polygon(0 0,100% 0,100% 100%,0 100%,34% 52%,0 16%);
+    background:repeating-linear-gradient(90deg, rgba(0,0,0,.08) 0 2px, transparent 2px 8px), linear-gradient(270deg,var(--curt),var(--curt2)); }
+  .tie{ position:absolute; z-index:2; top:46%; width:9px; height:9px; border-radius:50%; background:radial-gradient(circle at 35% 30%,#ffe9a0,#e0a52e); box-shadow:0 1px 1.5px rgba(70,30,0,.5); }
+  .tie.l{ left:calc(27% * .66 - 5px); } .tie.r{ right:calc(27% * .66 - 5px); }
+  .w-pane svg.art{ position:absolute; left:50%; bottom:21%; width:50%; height:auto; aspect-ratio:1; transform:translateX(-50%); transform-origin:50% 100%; z-index:2; filter:drop-shadow(0 2px 1.5px rgba(110,50,5,.4)); }
+  .w-item{ position:absolute; z-index:2; bottom:21%; width:19%; height:auto; aspect-ratio:1; filter:drop-shadow(0 1.5px 1px rgba(110,50,5,.4)); }
+  .w-item.l{ left:6%; } .w-item.r{ right:6%; }
+  .w-candle{ position:absolute; z-index:2; bottom:21%; width:7px; height:17px; border-radius:2px; background:linear-gradient(90deg,#fbf8f0,#e9dcc0); box-shadow:0 1px 1.5px rgba(80,30,0,.4); }
+  .w-candle.l{ left:11%; } .w-candle.r{ right:11%; }
+  .w-candle::before{ content:""; position:absolute; left:50%; top:-9px; width:5px; height:9px; margin-left:-2.5px; border-radius:50% 50% 50% 50% / 65% 65% 35% 35%;
+    background:radial-gradient(circle at 50% 70%,#fff6c0,#ffb02e 70%); box-shadow:0 0 10px 5px rgba(255,190,70,.65); animation:flame .9s ease-in-out infinite alternate; transform-origin:50% 100%; }
+  @keyframes flame{ from{ transform:scale(1,1) rotate(-3deg); } to{ transform:scale(.9,1.12) rotate(3deg); } }
+  .w-lights{ position:absolute; left:0; right:0; top:22%; height:16%; z-index:3; pointer-events:none; }
+  .w-lights svg{ position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+  .w-lights path{ fill:none; stroke:#3b2a18; stroke-width:1.1; vector-effect:non-scaling-stroke; opacity:.75; }
+  .w-lights i{ position:absolute; width:6px; height:8px; margin-left:-3px; border-radius:50% 50% 50% 50% / 40% 40% 60% 60%; animation:bulb 2s ease-in-out infinite; }
+  .w-lights i:nth-of-type(1){ left:12%; top:6%; } .w-lights i:nth-of-type(2){ left:31%; top:35%; animation-delay:-.4s; }
+  .w-lights i:nth-of-type(3){ left:50%; top:46%; animation-delay:-.8s; } .w-lights i:nth-of-type(4){ left:69%; top:35%; animation-delay:-1.2s; } .w-lights i:nth-of-type(5){ left:88%; top:6%; animation-delay:-1.6s; }
+  .w-lights i:nth-of-type(5n+1){ background:#ff5a4f; box-shadow:0 0 6px 2px rgba(255,90,79,.7); } .w-lights i:nth-of-type(5n+2){ background:#ffd75a; box-shadow:0 0 6px 2px rgba(255,215,90,.8); }
+  .w-lights i:nth-of-type(5n+3){ background:#6fe0a0; box-shadow:0 0 6px 2px rgba(111,224,160,.7); } .w-lights i:nth-of-type(5n+4){ background:#fff3c4; box-shadow:0 0 6px 2px rgba(255,243,196,.85); }
+  .w-lights i:nth-of-type(5n){ background:#ff9ec0; box-shadow:0 0 6px 2px rgba(255,158,192,.7); }
+  @keyframes bulb{ 0%,100%{ opacity:1; } 50%{ opacity:.45; } }
+  .w-pane .fl{ position:absolute; width:11px; height:11px; color:#fff; opacity:.85; z-index:6; }
+  .w-pane .fl.f1{ right:12%; top:9%; } .w-pane .fl.f2{ left:15%; top:28%; width:8px; height:8px; }
+  .w-snow{ position:absolute; left:0; right:0; bottom:-1px; height:16%; z-index:6; pointer-events:none;
     background:
-      radial-gradient(circle at 16% 100%, #fff 0 36%, transparent 38%),
-      radial-gradient(circle at 48% 100%, #fff 0 46%, transparent 48%),
-      radial-gradient(circle at 84% 100%, #f4f9fd 0 38%, transparent 40%); }
+      radial-gradient(circle at 7% 100%, #fff 0 20%, transparent 22%),
+      radial-gradient(circle at 19% 100%, #f4f9fd 0 11%, transparent 13%),
+      radial-gradient(circle at 94% 100%, #fff 0 18%, transparent 20%); }
 
   /* zsalugáter: színes, pöttyös, szív/hópehely a közepén */
   .sh{
@@ -201,8 +240,8 @@
   .win.is-locked:hover, .win.is-locked:focus-visible{ transform:none; }
 
   /* nyitott ablak: a kép finoman leng, csillog */
-  .win.is-open .w-pane svg.art{ animation:bob 3s ease-in-out infinite; animation-delay:calc(var(--i) * -.3s); }
-  @keyframes bob{ 0%,100%{ transform:translate(-50%,-50%) rotate(-3deg);} 50%{ transform:translate(-50%,-55%) rotate(3deg);} }
+  .win.is-open .w-pane svg.art{ animation:bob 3.4s ease-in-out infinite; animation-delay:calc(var(--i) * -.3s); }
+  @keyframes bob{ 0%,100%{ transform:translateX(-50%) rotate(-2.4deg);} 50%{ transform:translateX(-50%) rotate(2.4deg);} }
   .win.is-open .w-pane .fl{ animation:twinkle 2.4s ease-in-out infinite; animation-delay:calc(var(--i) * -.21s); }
   @keyframes twinkle{ 0%,100%{ opacity:.25; transform:scale(.8);} 50%{ opacity:1; transform:scale(1.15);} }
 
@@ -1004,6 +1043,15 @@ const CANES = `<svg class="w-cane l" viewBox="0 0 72 100" aria-hidden="true"><us
 const GUMS = `<div class="w-gum" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>`;
 const STAR = `<svg class="w-bow" viewBox="0 0 40 40" style="width:28%;top:-20px" aria-hidden="true"><polygon points="20,3 24.6,14.6 37,15.4 27.4,23.4 30.6,35.6 20,28.8 9.4,35.6 12.6,23.4 3,15.4 15.4,14.6" fill="#f1bd55" stroke="#d79a40" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
 const EXTRA = [BOW, GUMS, CANES, WREATH, BOW, STAR];
+const item = (sym, side) => `<svg class="w-item ${side}" viewBox="0 0 100 100"><use href="#a-${sym}"/></svg>`;
+const SHELF = [                       // mi áll a polcon a fő dísz mellett
+  '<i class="w-candle l"></i>' + item('gift','r'),
+  item('tree','l') + '<i class="w-candle r"></i>',
+  item('mug','l') + item('gift','r'),
+  '<i class="w-candle l"></i>' + item('tree','r'),
+  item('snowglobe','l') + '<i class="w-candle r"></i>',
+  item('bell','l') + item('mug','r')
+];
 DAYS.forEach((d, i) => {
   const n = i + 1, v = WVAR(i);
   const b = document.createElement('button');
@@ -1014,11 +1062,14 @@ DAYS.forEach((d, i) => {
   b.innerHTML = `
     <div class="w-frame">
       <div class="w-pane" aria-hidden="true">
+        <i class="w-halo"></i><i class="w-shelf"></i>
+        <i class="curt l"></i><i class="curt r"></i><i class="tie l"></i><i class="tie r"></i>
+        ${SHELF[v]}
+        <svg class="art" viewBox="0 0 100 100"><use href="#a-${ART[i][0]}"/></svg>
+        <div class="w-lights"><svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M-2 1 Q50 34 102 1"/></svg><i></i><i></i><i></i><i></i><i></i></div>
         <div class="w-cross"></div>
-        <i class="curt l"></i><i class="curt r"></i>
         <svg class="fl f1" viewBox="0 0 20 20"><use href="#s-flake"/></svg>
         <svg class="fl f2" viewBox="0 0 20 20"><use href="#s-flake"/></svg>
-        <svg class="art" viewBox="0 0 100 100"><use href="#a-${ART[i][0]}"/></svg>
         <div class="w-snow"></div>
       </div>
       <div class="sh l" aria-hidden="true"><i class="shd"></i></div><div class="sh r" aria-hidden="true"><i class="shd"></i></div>
